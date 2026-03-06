@@ -1,50 +1,25 @@
-# Tema 3 - Cosminel cel Pasionat
+# Data Processing and Assembly Algorithms 
 
-### Autori
- - Valentin-Razvan Bogdan
- - Ilinca-Ioana Strutu
+This project implements several algorithms in **x86 assembly**, focusing on low-level memory manipulation, recursion, string processing, and data structure construction.
 
- ## Termen limita
- - $\textbf{soft: 28.05.2025, 23:55}$
- - $\sout{\textbf{hard: 28.05.2025, 23:55}}$
+## Linked List Construction
 
-## Minipoveste
-Dupa perioada de 1 mai, 2 mai, trebuia sa vina si ... tema 3 la IOCLA! <p>
-Intuind entuziasmul studentilor, am decis sa-l introducem pe Cosminel, un personaj fictiv, pentru a da un strop de culoare exercitiilor 💫 . Dupa cum veti vedea, Cosminel este un tip cu multe pasiuni... <p>
+The `sort` function receives an array of nodes and links them into a **sorted singly linked list** based on their values.
+Nodes are connected in ascending order by updating their `next` pointers without modifying their physical order in memory. The function returns the head of the constructed list or `NULL` if a valid starting node is not found.
 
-## Scop
-Tema isi propune sa testeze notiunile invatate in laboratoarele ("The Stack", "Functions", "The C-Assembly Interaction") si sa va ajute la aprofundare.
+## Word Extraction and Sorting
 
-## Exercitii si punctaje
-- Task-1 "Sortari" - 20p
-- Task-2 "Operatii" - 25p
-- Task-3 "KFib" - 20p
-- Task-4 "Composite Palindrome" - 35p
-    - SubTask-1 "Palindrome Check" - 5p
-    - SubTask-2 "Composite Palindrome" - 30p
+The `get_words` function splits a text string into words using delimiters (`" ,.\n"`), dynamically allocates memory for each word, and stores pointers in an output array.
+The `sort` function then orders the words using `qsort`, sorting primarily by **length** and secondarily **lexicographically**. The comparison logic is implemented in the `compare` function using `strlen` and `strcmp`.
 
-Pentru fiecare exercitiu veti gasi enuntul in directorul asignat acestuia, $\textbf{cititi-le cu atentie!}$ <p>
-Exercitiile sunt puse intr-o ordine aleatorie, $\textbf{cititi-le pe toate inainte de a va apuca de vreo rezolvare!}$. 
+## KFib Recursive Sequence
 
-## Checker
-Pentru a rula checker-ul `local_checker.py`:
-- trebuie sa va instalati python3;
-- trebuie sa fiti in directorul `src`. <p>
+The `kfib` function computes the **KFib(n)** term recursively, defined as the sum of the previous **K terms**.
+Base cases handle `n < K` and `n == K`, while the general case recursively evaluates `KFib(n - i)` for `i = 1..K`, accumulating the results on the stack.
 
-Initial, rulati checker-ul fara vreun argument, pentru a vedea optiunile disponibile.
+## Palindrome Processing
 
-```c
-cosminel@iocla:~/tema-3-2025-iocla/src$ python3 local_checker.py
-```
+The `check_palindrome` function determines whether a string is a palindrome by comparing characters symmetrically from both ends toward the center.
+The `composite_palindrome` function generates the **longest possible palindrome** by concatenating subsets of input strings. Each candidate combination is tested, and the best palindrome (by length and lexicographic order) is returned.
 
-## Coding style
-Pentru a impune o oarecare decenta in modul de a scrie cod Assembly, am inclus un linter, il gasiti la `src/linter/`. <p>
-Initial, rulati script-ul fara vreun argument (nu inainte de a instala python3), pentru a vedea optiunile disponibile.
-```c
-cosminel@iocla:~/tema-3-2025-iocla/src$/linter$ ./linter-script-file
-```
-Atentie, checker-ul verifica prezenta erorilor de linting, iar, in caz afirmativ, veti primi ${\textbf{0p per total!}}$
-
-## README.md
-Pentru usurinta corectarii si intelegerii rezolvarilor, va trebui sa explicati intr-un `README.md` abordarile voastre. <p>
-Atentie, checker-ul verifica prezenta fisierului README, iar, in caz negativ, veti primi ${\textbf{0p per total!}}$
+The implementation demonstrates effective use of **stack management, recursion, dynamic memory allocation, and bitwise operations** in assembly language.
